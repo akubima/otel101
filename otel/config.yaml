@@ -1,0 +1,27 @@
+receivers:
+  hostmetrics:
+    root_path: /hostfs
+    collection_interval: 10s
+    scrapers:
+      system:
+        metrics:
+          system.uptime:
+            enabled: true
+
+processors:
+  resource:
+    attributes:
+      - key: host.name
+        value: ${env:HOST_NAME}
+        action: upsert
+
+exporters:
+  debug:
+    verbosity: detailed
+
+service:
+  pipelines:
+    metrics:
+      receivers: [hostmetrics]
+      processors: [resource]
+      exporters: [debug]

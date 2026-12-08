@@ -16,6 +16,14 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.130.0
+    container_name: otel-collector
+    environment:
+      HOST_NAME: ${HOST_NAME:-docker-host}
+    volumes:
+      - ./otel/config.yaml:/etc/otelcol-contrib/config.yaml:ro
+      - /:/hostfs:ro
 
 volumes:
   clickhouse-data:
