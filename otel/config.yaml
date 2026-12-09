@@ -16,6 +16,9 @@ processors:
         action: upsert
 
 exporters:
+  otlphttp:
+    endpoint: http://fluent-bit:4318
+    compression: none
   debug:
     verbosity: detailed
 
@@ -24,4 +27,4 @@ service:
     metrics:
       receivers: [hostmetrics]
       processors: [resource]
-      exporters: [debug]
+      exporters: [debug, otlphttp]
