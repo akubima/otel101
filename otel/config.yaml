@@ -16,9 +16,16 @@ processors:
         action: upsert
 
 exporters:
-  otlphttp:
+  otlphttp/fluentbit:
     endpoint: http://fluent-bit:4318
     compression: none
+  clickhouse:
+    endpoint: tcp://clickhouse:9000
+    database: otel
+    username: otel
+    password: otelpass
+    create_schema: true
+    ttl: 720h
   debug:
     verbosity: detailed
 
@@ -27,4 +34,4 @@ service:
     metrics:
       receivers: [hostmetrics]
       processors: [resource]
-      exporters: [debug, otlphttp]
+      exporters: [debug, otlphttp/fluentbit, clickhouse]
